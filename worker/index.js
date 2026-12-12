@@ -17,7 +17,7 @@ export default {
   const url=new URL(req.url)
   if(req.method!=='GET'&&req.method!=='HEAD'&&req.headers.get('Origin')!==url.origin)return new Response('Origen no permitido',{status:403})
   if(url.pathname==='/salir')return new Response('Cierra la ventana privada para finalizar la sesión HTTP.',{headers:noStore})
-  if(url.pathname==='/api/research')return new Response('La selección editorial se administra desde el almacenamiento privado.',{status:403})
+  if(['/api/research','/api/coverage'].includes(url.pathname))return new Response('La selección editorial se administra desde el almacenamiento privado.',{status:403})
   const res=url.pathname.startsWith('/api/')?await api(req,env.BUCKET):await env.ASSETS.fetch(req)
   const out=new Response(res.body,res);out.headers.set('Cache-Control','private, no-store');out.headers.set('X-Content-Type-Options','nosniff');return out
  }

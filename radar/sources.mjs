@@ -1,13 +1,14 @@
-export const companies = {SGS:'SGS', AECOM2:'AECOM', TurnerTownsend:'Turner & Townsend', AFRY:'AFRY', AngloAmericanDeBeersGroup:'Anglo American'}
+export const companies = {VeoliaEnvironnementSA:'Veolia',Statkraft1:'Statkraft',SGS:'SGS', AECOM2:'AECOM', TurnerTownsend:'Turner & Townsend', AFRY:'AFRY', AngloAmericanDeBeersGroup:'Anglo American'}
 export const sectors = {gobierno:'Sector público', municipalidad:'Municipio', fundacion:'Fundación',ong:'ONG',universidad:'Universidad',organismo_internacional:'Organismo internacional',ifi:'Organismo internacional'}
 export const norm = s => String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 export function day(now=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(now)}
 const terms = {
- Eliud:[['SIG y cartografía',/\b(gis|qgis|arcgis|geomatic\w*|geoespacial\w*|geoinform\w*|cartograf\w*|geografo\w*|geografa\w*|teledeteccion|datos espaciales)\b/],['Planificación territorial',/planificacion territorial|ordenamiento territorial|analisis territorial|catastro territorial|gestion territorial/],['Gobernanza de datos',/gobernanza de datos|interoperabilidad|gobierno de datos/],['Coordinación y riesgo',/articula\w* intersectorial|coordinacion interinstitucional|riesgo de desastres/]],
- Catalina:[['Evaluación ambiental',/evaluacion ambiental|impacto ambiental|\b(seia|eia)\b|permisos ambientales|consultor\w* ambiental|especialista (?:de |en )?(?:medio ambiente|ambiental)|coordinador\w* (?:de medio ambiente|ambiental)|linea[s]? de base ambiental/],['Paisaje y turismo',/paisaj(?:e|istic)\w*|atractivos naturales|exposicion visual/],['Estudios territoriales',/analisis territorial|ordenamiento territorial|geografo|geografa|planificacion territorial/]]
+ Eliud:[['SIG y cartografía',/\b(gis|qgis|arcgis|geomatic\w*|geoespacial\w*|geoinform\w*|cartograf\w*|geografo\w*|geografa\w*|teledeteccion|datos espaciales)\b/],['Planificación territorial',/planificacion territorial|ordenamiento territorial|analisis territorial|catastro territorial|gestion territorial|secpla|planificacion urbana|estudios territoriales|inteligencia territorial|observacion de la tierra|web gis|remote sensing|geospatial/],['Gobernanza de datos',/gobernanza de datos|interoperabilidad|gobierno de datos/],['Coordinación y riesgo',/articula\w* intersectorial|coordinacion interinstitucional|riesgo de desastres/]],
+ Catalina:[['Evaluación ambiental',/evaluacion ambiental|impacto ambiental|\b(seia|eia)\b|permisos ambientales|consultor\w* ambiental|especialista (?:de |en )?(?:medio ambiente|ambiental)|(?:analista|asesor\w*|encargad\w*|coordinador\w*|inspector\w*) (?:de |en )?(?:medio ?ambiente|ambiental)|gestion de permisos ambientales|consultoria socioambiental|linea[s]? de base ambiental/],['Paisaje y turismo',/paisaj(?:e|istic)\w*|atractivos naturales|exposicion visual/],['Estudios territoriales',/analisis territorial|ordenamiento territorial|geografo|geografa|planificacion territorial/]]
 }
 export function classify(row,extra=''){
  const title=norm(row.title)
+ if(/mantencion hotel y jardin|operario de areas verdes|\bppf\b/.test(title))return null
  if(!row.org||!row.title||!/^https:\/\//i.test(row.url)||/\b(practica|pasante|internship|aft|prm|prevencionista|paisajista|jardinero)\b/.test(title))return null
  // A generic coordination job alone does not establish an environmental specialty.
  const body=title+' '+norm(extra)
@@ -28,6 +29,7 @@ async function get(url,json=false){
  return json?res.json():res.text()
 }
 export async function collect(id){
+ if(id==='planet')return collectPlanet()
  if(id==='chiletrabajos')return collectChile()
  if(id==='proposito')return parsePurpose(await get('https://empleosconproposito.cl/'))
  const jobs=[];let total=0,seen=0
@@ -84,4 +86,12 @@ async function collectChile(){
  }
  if(!finished||!total)throw Error('RSS incompleto')
  return {total,jobs}
+}
+
+async function collectPlanet(){
+ const data=await get('https://boards-api.greenhouse.io/v1/boards/planetlabs/jobs',true)
+ if(!Array.isArray(data.jobs))throw Error('Catálogo no disponible')
+ const eligible=data.jobs.filter(j=>/\bchile\b/.test(norm(j.location?.name))||/^(global|worldwide)( remote)?$/.test(norm(j.location?.name)))
+ const jobs=eligible.map(j=>classify({title:j.title,org:'Planet',url:j.absolute_url,place:j.location.name,due:'',sector:'Empresa privada',source:'Planet · Greenhouse'})).filter(Boolean)
+ return {total:eligible.length,jobs}
 }
