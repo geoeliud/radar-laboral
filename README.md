@@ -2,7 +2,7 @@
 
 [**Abrir la aplicación en GitHub Pages**](https://geoeliud.github.io/radar-laboral/)
 
-Ingresa con la clave compartida y busca por cargo, institución o comuna. **Consultar fuentes en vivo** consulta ocho bolsas de empleadores desde el navegador. En **Fuentes** puedes abrir Empleos Públicos, Bolsa Nacional de Empleo, Empleos con Propósito, Chiletrabajos y los seis portales municipales, además de las bolsas de los empleadores. El tablero indica qué bolsas respondieron a cada consulta.
+Ingresa con la clave compartida y busca por cargo, institución o comuna. **Consultar fuentes en vivo** consulta Empleos con Propósito y ocho bolsas de empleadores desde el navegador. Puedes combinar filtros de región, localidad, sector, temática, modalidad, fuente, seguimiento y posible encaje. El encaje se calcula por coincidencias en el título de cada aviso. En **Fuentes** puedes abrir Empleos Públicos, Bolsa Nacional de Empleo, Empleos con Propósito, Chiletrabajos y los seis portales municipales, además de las bolsas de los empleadores. El tablero indica qué bolsas respondieron a cada consulta.
 
 El seguimiento de postulaciones se guarda en este navegador. En **Preparar correo** puedes ingresar los destinatarios y abrir el boletín en Gmail. La aplicación de Pages utiliza fuentes públicas y funciona a demanda. Las fichas de los CV, las notas privadas y los destinatarios del tablero anterior permanecen fuera de esta edición.
 

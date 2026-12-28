@@ -4,5 +4,17 @@
 <section hidden id="board"><header><div><p class="brand">Radar Laboral</p><h1>Oportunidades en Chile</h1></div><button class="secondary" id="lock">Cerrar sesión</button></header>
 <div class="bar"><button id="refresh">Consultar fuentes en vivo</button><button id="mail" class="secondary">Preparar correo</button></div>
 <p role="status" id="status"></p><div hidden id="newsletter"><label>Destinatarios<input id="to" type="text" placeholder="Correos separados por comas"></label><label>Boletín completo<textarea id="body" rows="6" readonly></textarea></label><button class="secondary" id="copy">Copiar boletín</button> <a id="gmail" target="_blank" rel="noreferrer">Abrir en Gmail</a></div>
-<div class="filters"><label>Buscar por cargo, organización o comuna<input id="query" type="search" placeholder="Por ejemplo, medio ambiente"></label><label>Seguimiento<select id="filter"><option>Todos</option><option>Guardada</option><option>Postulé</option><option>Entrevista</option><option>Descartada</option></select></label></div>
-<h2 id="count"></h2><section id="jobs"></section><details><summary>Fuentes de empleo y portales municipales</summary><p id="sources"></p><div id="municipios"></div></details></section></main><script type="module" src="./portal.js"></script></body></html>
+<section class="filter-panel" aria-labelledby="filters-title">
+<div class="filter-title"><h2 id="filters-title">Filtrar oportunidades</h2><button id="clear" class="secondary" type="button">Limpiar filtros</button></div>
+<label>Buscar por cargo, organización o localidad<input id="query" type="search" placeholder="Por ejemplo, cartografía"></label>
+<div class="filter-grid">
+<label>Posible encaje<select id="profile"><option value="">Todas las opciones</option></select></label>
+<label>Región<select id="region"><option value="">Todas las opciones</option></select></label>
+<label>Localidad informada<select id="city"><option value="">Todas las opciones</option></select></label>
+<label>Sector del empleador<select id="sector"><option value="">Todas las opciones</option></select></label>
+<label>Temática<select id="theme"><option value="">Todas las opciones</option></select></label>
+<label>Modalidad<select id="mode"><option value="">Todas las opciones</option></select></label>
+<label>Fuente<select id="source"><option value="">Todas las opciones</option></select></label>
+<label>Seguimiento<select id="tracking"><option value="">Todas las opciones</option></select></label>
+</div><p class="hint" id="profile-msg">El posible encaje se basa en el título del aviso. Revisa en la ficha la formación, la experiencia y los requisitos excluyentes.</p>
+</section><h2 id="count" aria-live="polite"></h2><p id="empty" hidden>No hay oportunidades cargadas que coincidan con estos filtros.</p><section id="jobs"></section><button id="more" hidden type="button" class="secondary">Mostrar más</button><details><summary>Fuentes de empleo y portales municipales</summary><p id="sources"></p><div id="municipios"></div></details></section></main><script type="module" src="./portal.js"></script></body></html>
